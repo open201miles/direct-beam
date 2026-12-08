@@ -1,0 +1,105 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "direct-beam"
+version = "0.1.1"
+description = "Bounded, atomic peer message envelopes and typed claim coordination over an existing SFTP/SSH path"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md", "THIRD_PARTY_LICENSES.txt"]
+authors = [
+    {name = "Lukas Geiger", email = "lukas@open-bricks.org"}
+]
+keywords = [
+    "direct-beam",
+    "message-beam",
+    "sftp",
+    "ssh",
+    "peer-to-peer",
+    "p2p-messaging",
+    "local-first",
+    "zero-egress",
+    "atomic-delivery",
+    "claim-coordination",
+    "distributed-systems",
+    "agent-communication",
+    "multi-agent",
+    "fail-closed",
+    "spool",
+    "developer-tools",
+    "python",
+    "cli",
+    "open201miles",
+    "open-bricks",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+direct-beam = "direct_beam.cli:main"
+message-beam = "direct_beam.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/open201miles/direct-beam"
+Documentation = "https://github.com/open201miles/direct-beam#readme"
+Repository = "https://github.com/open201miles/direct-beam.git"
+Issues = "https://github.com/open201miles/direct-beam/issues"
+Changelog = "https://github.com/open201miles/direct-beam/blob/main/CHANGELOG.md"
+Security = "https://github.com/open201miles/direct-beam/blob/main/SECURITY.md"
+"Security Policy" = "https://github.com/open201miles/direct-beam/blob/main/SECURITY.md"
+Notice = "https://github.com/open201miles/direct-beam/blob/main/NOTICE"
+"Parent Organization" = "https://github.com/open201miles"
+"Umbrella Ecosystem" = "https://github.com/open-bricks"
+"Third-Party Licenses" = "https://github.com/open201miles/direct-beam/blob/main/THIRD_PARTY_LICENSES.md"
+"Third-Party Licenses (Text)" = "https://github.com/open201miles/direct-beam/blob/main/THIRD_PARTY_LICENSES.txt"
+"Level 1 SBOM" = "https://github.com/open201miles/direct-beam/blob/main/THIRD_PARTY_LICENSES.md#level-1-sbom-invariant-cross-reference-matrix"
+"Level 1 SBOM (Text)" = "https://github.com/open201miles/direct-beam/blob/main/THIRD_PARTY_LICENSES.txt"
+"LLM Ready" = "https://github.com/open201miles/direct-beam/blob/main/llms.txt"
+Contributing = "https://github.com/open201miles/direct-beam/blob/main/CONTRIBUTING.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+addopts = "-ra -v --basetemp=.pytest_temp"
+norecursedirs = [".git", ".pytest_cache", ".pytest_temp", ".hypothesis", "__pycache__", "build", "dist"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = [
+    "E501",  # line too long
+    "E402",  # module level import not at top of file
+]

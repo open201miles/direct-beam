@@ -1,0 +1,64 @@
+# =============================================================================
+# Third-Party Licenses - direct-beam (MessageBeam)
+# =============================================================================
+# direct-beam is licensed under the MIT License.
+# Canonical Notice: NOTICE
+# Contributing Guidelines: CONTRIBUTING.md
+# Audit Date: 2026-10-30 (Previous Audits: 2026-10-09, 2026-10-03, 2026-09-30)
+# This document lists third-party dependencies used during runtime, build,
+# packaging, and testing, along with their respective licenses and upstream URLs.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. Runtime Dependencies
+# -----------------------------------------------------------------------------
+
+# direct-beam maintains a zero external runtime dependency footprint (dependencies = []).
+# All core execution relies strictly on the official Python Standard Library.
+
+Python Standard Library
+License: Python Software Foundation License (PSF-2.0)
+URL: https://docs.python.org/3/license.html
+Description: Core runtime modules (dataclasses, datetime, hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile, time, typing, uuid). 100% pure Python standard library.
+
+# -----------------------------------------------------------------------------
+# 2. Build & Packaging Dependencies
+# -----------------------------------------------------------------------------
+
+setuptools
+License: MIT
+URL: https://pypi.org/project/setuptools/
+Description: Standard Python packaging and build backend.
+
+wheel
+License: MIT
+URL: https://pypi.org/project/wheel/
+Description: Standard built-package distribution format.
+
+# -----------------------------------------------------------------------------
+# 3. Development, Linting & Test Dependencies
+# -----------------------------------------------------------------------------
+
+pytest
+License: MIT
+URL: https://pypi.org/project/pytest/
+Description: High-performance automated test runner for Python unit and contract tests.
+
+ruff
+License: MIT OR Apache-2.0
+URL: https://pypi.org/project/ruff/
+Description: Extremely fast Python linter and code formatter.
+
+# =============================================================================
+# Level 1 SBOM Invariant Compliance Status (Stand 2026-10-30):
+# - INV-LOCAL-01: PASS (100% Offline, Zero-Egress)
+# - INV-UNPRIV-02: PASS (User-Mode RunAsInvoker, Non-Elevation)
+# - INV-BOUND-03: PASS (Bounded Envelopes & Timeouts)
+# - INV-ATOMIC-04: PASS (Atomic Delivery Semantics)
+# - INV-IDEMP-05: PASS (Idempotent Intake Ledger)
+# - INV-SECRET-06: PASS (Zero Credential Storage)
+# - INV-TYPED-07: PASS (Typed Claim Coordination)
+# - INV-ISOL-08: PASS (Strict State Isolation)
+# - INV-AUDIT-09: PASS (Complete SPDX Audit Transparency)
+# - INV-SLA-10: PASS (48h Security SLA & CI Parity)
+# =============================================================================

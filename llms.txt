@@ -1,0 +1,62 @@
+# direct-beam - Bounded Peer Message Transport & Typed Claim Coordination
+
+Version: 0.1.1
+Last-checked: 2026-10-30
+Test-suite: 61 passing unit and contract tests (pytest verified 100% green)
+
+> direct-beam (product name: MessageBeam) is a lightweight, local-first Python module and CLI for exchanging bounded, atomic message envelopes and managing distributed typed claims over an existing SFTP/SSH/Tailscale route without hosted message brokers, background daemons, or remote shell execution channels.
+
+direct-beam provides robust, tamper-resistant peer-to-peer messaging for distributed autonomous AI agents, multi-host automation systems, and edge nodes. It requires zero external runtime dependencies (`dependencies = []`), relying exclusively on the Python standard library. Messages are validated against schema specifications, staged into `.partial` files, and atomically renamed in place on the target file system. For distributed resource contention, direct-beam provides typed claims (`direct-beam.claim/v1`) with bounded time-to-live (TTL) and deterministic claim acknowledgements (`direct-beam.claim-ack/v1`).
+
+Key architectural attributes:
+- 100% Python Standard Library: Zero external runtime dependencies; zero supply chain bloat.
+- Atomic Delivery Semantics: Writes to temporary `.partial` files before performing atomic OS renames.
+- Batch SFTP Transport: Uploads via non-interactive SFTP batch scripts; never uses remote shell execution (`ssh host cmd`).
+- Offline Fallback Spool: Local spooling directory when direct peer connectivity is temporarily unavailable.
+- Typed Claim Coordination: Structured claim envelopes with resource names, path scopes, actor identities, hostnames, and expiration timestamps.
+- Idempotent Inbox Store: Deduplicates incoming messages by message ID and body SHA-256 digest; rejects malicious tampering.
+- Unprivileged User Mode (`RunAsInvoker`): Operates strictly within user-space permissions; requires no elevation, sudo, or administrative rights.
+- Cross-Platform Parity: Fully tested and supported across Windows, Linux, and macOS.
+- Statutory Notice & SLA: Gratuitous provision under § 521 BGB (intent and gross negligence liability limitation) with binding 48h response SLA.
+
+## Core Governance & Runtime Invariants
+
+1. `INV-LOCAL-01` Local-First & Zero-Egress: 100% offline-ready; network communication exists solely with the user-specified SFTP peer.
+2. `INV-UNPRIV-02` Unprivileged User Mode (`RunAsInvoker`): All CLI commands and background routines operate strictly in unprivileged user space.
+3. `INV-BOUND-03` Bounded Envelopes & Timeouts: Hard upper bounds on envelope size (default 64 KB) and strict subprocess timeouts prevent resource exhaustion.
+4. `INV-ATOMIC-04` Atomic Delivery Semantics: Reliable file transport through `.partial` upload staging and server-side atomic `rename`.
+5. `INV-IDEMP-05` Idempotent Intake Ledger: Deterministic deduplication by message ID and SHA-256 digest in the inbox ledger.
+6. `INV-SECRET-06` Zero Credential Storage: No password or private key persistence in configuration; relies purely on existing SSH agent/system keys.
+7. `INV-TYPED-07` Typed Claim Coordination: Structured claim and claim-ack envelopes with TTL and UTC expiration for multi-agent contention management.
+8. `INV-ISOL-08` Strict State Isolation: Local state, queue, and inbox stores reside safely in `%LOCALAPPDATA%` or user home, isolated from repositories.
+9. `INV-AUDIT-09` Complete SPDX Audit Transparency: 100% Python standard library at runtime; zero external runtime dependencies and zero copyleft risks.
+10. `INV-SLA-10` Cross-Platform Parity & SLA: Consistent behavior across Windows, Linux, and macOS with committed 48h response SLA.
+
+## Docs
+
+- [README](https://github.com/open201miles/direct-beam/blob/main/README.md): Primary English documentation, architecture diagrams, CLI reference, and comparative matrix
+- [README_de](https://github.com/open201miles/direct-beam/blob/main/README_de.md): Deutsche Dokumentation mit vollständiger Schnellnavigation und Invarianten
+- [NOTICE](https://github.com/open201miles/direct-beam/blob/main/NOTICE): Canonical copyright attribution and open-bricks umbrella origins
+- [SECURITY](https://github.com/open201miles/direct-beam/blob/main/SECURITY.md): Bilingual security policy, 48h response SLA, § 521 BGB notice, and reporting procedures
+- [THIRD_PARTY_LICENSES](https://github.com/open201miles/direct-beam/blob/main/THIRD_PARTY_LICENSES.md): Level 1 SBOM matrix, complete SPDX inventory, and zero-copyleft guarantee
+- [THIRD_PARTY_LICENSES_TXT](https://github.com/open201miles/direct-beam/blob/main/THIRD_PARTY_LICENSES.txt): Plain-text Level 1 SBOM companion and dependency inventory
+- [CHANGELOG](https://github.com/open201miles/direct-beam/blob/main/CHANGELOG.md): Release notes and version history
+- [CONTRIBUTING](https://github.com/open201miles/direct-beam/blob/main/CONTRIBUTING.md): Bilingual contributing guidelines covering 10 invariants, Plan D workflow, and 4-gate verification protocol
+- [LICENSE](https://github.com/open201miles/direct-beam/blob/main/LICENSE): MIT License text
+
+## Audience
+
+- [PERSONA-01] Autonomous AI Agent Framework & Multi-Agent Swarm Engineers: Decentralized agent communication without centralized SaaS queues
+- [PERSONA-02] Multi-Host & Edge Infrastructure Systems Engineers: Atomic peer file exchange over private SSH/Tailscale networks
+- [PERSONA-03] Solo Developers & Tool Builders: Zero-dependency CLI message transport with atomic delivery guarantees
+- [PERSONA-04] Privacy, Security & Compliance Officers: Local-first, zero-egress architecture with no credential persistence or elevated privileges
+
+## Search Phrases
+
+- direct-beam python sftp message transport
+- message-beam atomic peer envelope ssh
+- python distributed agent claim coordination ttl
+- zero egress peer to peer messaging sftp
+- lightweight message queue over existing ssh route
+- python atomic file exchange without cloud broker
+- open201miles direct-beam local-first agent communication
