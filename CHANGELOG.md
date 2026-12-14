@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security contact fallback - 2026-12-14
+- `SECURITY.md` and `CONTRIBUTING.md` no longer name `security@open-bricks.org` and `lukas@open-bricks.org`, which do not accept mail. Reports go through the GitHub advisory form; if private reporting is not enabled, through a detail-free "Security contact request" issue. There is no monitored mailbox. The 48-hour / 5-business-day times are best-effort targets, not a contractual guarantee. `test_security_contact_email_and_slas` checks the links and the absence of the dead addresses (no new test function). README badges and SLA wording are unchanged.
+
 ### Added
 - **Pfad A Repository Hygiene, Dependabot Ecosystem Security, Level 1 SBOM Re-Audit & Contract Test Expansion (Stand 2026-10-30):**
   - **Dependabot Ecosystem Security:** Deployed `.github/dependabot.yml` enforcing automated security-only vulnerability monitoring for pip (`open-pull-requests-limit: 0` with grouped security alerts) and weekly scheduled maintenance for GitHub Actions (`open-pull-requests-limit: 3`, Monday 06:00 Europe/Berlin).

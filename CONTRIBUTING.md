@@ -80,11 +80,9 @@ Before committing or submitting a Pull Request, verify that all four quality gat
 
 ### 5. Reporting Security Vulnerabilities
 
-Please do not open public GitHub issues for security vulnerabilities. Instead, refer to our [Security Policy](SECURITY.md) and report via GitHub Private Vulnerability Reporting or via email:
-- `security@open-bricks.org`
-- `lukas@open-bricks.org`
+Please do not open public GitHub issues for security vulnerabilities. Instead, refer to our [Security Policy](SECURITY.md) and report via GitHub Private Vulnerability Reporting or, if that is not enabled for this repository, via a [detail-free security contact request](https://github.com/open201miles/direct-beam/issues/new?title=Security%20contact%20request) (only the words "Security contact request", no vulnerability details). There is no monitored security mailbox.
 
-In accordance with our binding 48-hour response SLA, you will receive an initial response within 48 hours and a technical triage assessment within 5 business days.
+We aim to send an initial response within 48 hours and a technical triage assessment within 5 business days (best-effort targets, not a contractual guarantee).
 
 ### 6. Statutory Disclaimer (§ 521 BGB Gefälligkeitsrecht)
 
@@ -166,11 +164,9 @@ Vor jedem Commit oder Pull Request muss die Einhaltung aller vier Qualitäts-Gat
 
 ### 5. Sicherheitsmeldungen & SLA
 
-Bitte eröffne keine öffentlichen GitHub-Issues für Sicherheitslücken. Nutze stattdessen GitHub Private Vulnerability Reporting oder wende dich direkt per E-Mail an unser Sicherheitsteam:
-- `security@open-bricks.org`
-- `lukas@open-bricks.org`
+Bitte eröffne keine öffentlichen GitHub-Issues für Sicherheitslücken. Nutze stattdessen GitHub Private Vulnerability Reporting oder, falls das für dieses Repository nicht aktiviert ist, eine [detailfreie Kontaktanfrage](https://github.com/open201miles/direct-beam/issues/new?title=Security%20contact%20request) (nur die Worte "Security contact request", keine Details zur Lücke). Es gibt kein überwachtes Security-Postfach.
 
-Gemäß unserem verbindlichen 48h-SLA erhältst du innerhalb von 48 Stunden eine Eingangsbestätigung sowie innerhalb von 5 Werktagen eine technische Ersteinstufung.
+Wir streben eine Eingangsbestätigung innerhalb von 48 Stunden sowie eine technische Ersteinstufung innerhalb von 5 Werktagen an (Bemühensziele, keine vertragliche Garantie).
 
 ### 6. Gesetzlicher Hinweis & Haftungsbeschränkung (§ 521 BGB Gefälligkeitsrecht)
 

@@ -17,11 +17,9 @@ Wenn Sie eine Sicherheitslücke oder Schwachstelle in **direct-beam** (`MessageB
 2. **GitHub Private Vulnerability Reporting verwenden:** [Security Advisories](https://github.com/open201miles/direct-beam/security/advisories/new)
 3. Fügen Sie eine präzise Beschreibung, Reproduktionsschritte sowie die potenzielle Sicherheitsauswirkung bei.
 
-Falls GitHub Private Vulnerability Reporting im Repository nicht verfügbar sein sollte, kontaktieren Sie das Sicherheitsteam direkt per E-Mail:
-- `security@open-bricks.org`
-- `lukas@open-bricks.org`
+**Ausweichweg, falls der Link kein Meldeformular zeigt** (private Meldungen sind für dieses Repository nicht aktiviert): Eröffnen Sie eine [detailfreie Kontaktanfrage](https://github.com/open201miles/direct-beam/issues/new?title=Security%20contact%20request), die nur die Worte "Security contact request" enthält - keine Details zur Lücke, keine Logs, Pfade oder Daten. Ein Maintainer vereinbart dann einen privaten Kanal. Derzeit gibt es kein überwachtes Security-Postfach; bitte nicht per E-Mail melden.
 
-### Reaktionszeit & SLA
+### Reaktionsziele (Bemühenszusage, keine vertragliche Garantie)
 
 - **Erstreaktion:** Innerhalb von **48 Stunden** (**48 hours**) an Werktagen mit Eingangsbestätigung.
 - **Triage & Einstufung:** Innerhalb von **5 Werktagen** (**5 business days**) mit technischer Bewertung und Priorisierung.
@@ -70,11 +68,9 @@ If you discover a security vulnerability or concern in **direct-beam** (`Message
 2. **Use GitHub Private Vulnerability Reporting:** [Security Advisories](https://github.com/open201miles/direct-beam/security/advisories/new)
 3. Include detailed steps to reproduce, impact assessment, and any proposed remediations.
 
-If Private Vulnerability Reporting is unavailable, contact the security team via email:
-- `security@open-bricks.org`
-- `lukas@open-bricks.org`
+**Fallback if that link shows no reporting form** (private reporting is not enabled for this repository): open a [detail-free security contact request](https://github.com/open201miles/direct-beam/issues/new?title=Security%20contact%20request) that contains only the words "Security contact request" - no vulnerability details, logs, paths or data. A maintainer will then arrange a private channel. There is currently no monitored security mailbox; please do not report by e-mail.
 
-### Response Time & SLA
+### Response targets (best effort, not a contractual guarantee)
 
 - **Initial Response:** Within **48 hours** on business days.
 - **Triage & Assessment:** Within **5 business days** with confirmed assessment and mitigation timeline.
