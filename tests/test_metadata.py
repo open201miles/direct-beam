@@ -107,9 +107,15 @@ def test_pyproject_configuration_and_classifiers():
 def test_security_contact_email_and_slas():
     """Verify that SECURITY.md contains dedicated security contact email addresses and SLA."""
     sec_text = (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8")
-    assert "security/advisories" in sec_text, "SECURITY.md must provide GitHub Security Advisories"
-    assert "lukas@open-bricks.org" in sec_text, "SECURITY.md must provide lukas@open-bricks.org"
-    assert "security@open-bricks.org" in sec_text, "SECURITY.md must provide security@open-bricks.org"
+    repo = "https://github.com/open201miles/direct-beam"
+    assert sec_text.count(f"{repo}/security/advisories/new") == 2, "advisory link once per language"
+    assert sec_text.count(f"{repo}/issues/new?title=Security%20contact%20request") == 2
+    assert "no monitored security mailbox" in sec_text
+    contributing = (REPO_ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    assert contributing.count(f"{repo}/issues/new?title=Security%20contact%20request") == 2
+    for dead in ("@ellmos.ai", "@open-bricks.org", "@lukasgeiger.com"):
+        assert dead not in sec_text
+        assert dead not in contributing
     assert "48 hours" in sec_text and "48 Stunden" in sec_text, "SECURITY.md must provide 48h response SLA"
     assert "5 business days" in sec_text and "5 Werktagen" in sec_text, "SECURITY.md must provide 5-day triage SLA"
 
