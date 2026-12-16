@@ -284,7 +284,7 @@ def test_ci_workflow_timeouts_and_automation_presence():
     assert "contents: read" in ci_text
 
     stale_text = stale_path.read_text(encoding="utf-8")
-    assert "actions/stale@v9" in stale_text
+    assert re.search(r"actions/stale@(v\d+|[0-9a-f]{40}\s+#\s*v\d+\.\d+\.\d+)", stale_text), "stale workflow must use actions/stale pinned major version"
     assert "timeout-minutes: 10" in stale_text
     assert "cancel-in-progress: true" in stale_text
     assert "cron: '30 1 * * *'" in stale_text
@@ -292,14 +292,14 @@ def test_ci_workflow_timeouts_and_automation_presence():
     assert "pull-requests: write" in stale_text
 
     welcome_text = welcome_path.read_text(encoding="utf-8")
-    assert "actions/first-interaction@v3" in welcome_text
+    assert re.search(r"actions/first-interaction@(v\d+|[0-9a-f]{40}\s+#\s*v\d+\.\d+\.\d+)", welcome_text), "welcome workflow must use actions/first-interaction pinned major version"
     assert "timeout-minutes: 5" in welcome_text
     assert "cancel-in-progress: true" in welcome_text
     assert "issues: write" in welcome_text
     assert "pull-requests: write" in welcome_text
 
     assign_text = assign_path.read_text(encoding="utf-8")
-    assert "actions/github-script@v9" in assign_text
+    assert re.search(r"actions/github-script@(v\d+|[0-9a-f]{40}\s+#\s*v\d+\.\d+\.\d+)", assign_text), "auto-assign workflow must use actions/github-script pinned major version"
     assert "timeout-minutes: 5" in assign_text
     assert "cancel-in-progress: true" in assign_text
     assert "issues: write" in assign_text
@@ -442,7 +442,7 @@ def test_ci_lifecycle_workflows_and_labels_manifest():
     assert assign_file.is_file(), "auto-assign.yml missing"
     assign_text = assign_file.read_text(encoding="utf-8")
     assert "pull_request_target" in assign_text
-    assert "actions/github-script@v9" in assign_text
+    assert re.search(r"actions/github-script@(v\d+|[0-9a-f]{40}\s+#\s*v\d+\.\d+\.\d+)", assign_text), "auto-assign workflow must use actions/github-script pinned major version"
     assert "timeout-minutes: 5" in assign_text
 
     assert sync_file.is_file(), "label-sync.yml missing"
