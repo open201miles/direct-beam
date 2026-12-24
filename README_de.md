@@ -22,7 +22,6 @@
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Mitwirken: Leitfaden](https://img.shields.io/badge/Mitwirken-Leitfaden-blue.svg)](CONTRIBUTING.md)
 [![Gesetzlicher Hinweis: § 521 BGB](https://img.shields.io/badge/Gesetzlicher%20Hinweis-%C2%A7%20521%20BGB-informational.svg)](SECURITY.md)
-[![Verifiziert: 2026-10-30](https://img.shields.io/badge/Verifiziert-2026--10--30-brightgreen.svg)](https://github.com/open201miles/direct-beam)
 
 **direct-beam** (Produktname für Anwender: **MessageBeam**) ist ein leichtgewichtiges, lokales ("Local-First") und abflussfreies ("Zero-Egress") Werkzeug für den sicheren Nachrichtenaustausch und die dezentrale Koordinierung typisierter Ressourcenansprüche (Claims). Es ermöglicht autonomen KI-Agenten, automatisierten Multi-Host-Umgebungen und Entwicklungsrechnern, begrenzte, atomare Nachrichten über bestehende SFTP-, SSH- oder Tailscale-Routen auszutauschen – ganz ohne Cloud-Server, zentrale Message-Broker, Remote-Shell-Befehle oder dauerhafte Speicherung von Zugangsdaten.
 

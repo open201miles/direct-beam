@@ -203,7 +203,6 @@ def test_readme_badges_parity():
     assert "badge/Version-0.1.1-" in readme_de, "README_de.md missing Version 0.1.1 badge"
     assert "code%20style-ruff" in readme_en, "README.md missing ruff code style badge"
     assert "code%20style-ruff" in readme_de, "README_de.md missing ruff code style badge"
-    assert "Verifiziert-2026--10--30" in readme_de or "Verifiziert-2026--10--09" in readme_de or "Verifiziert-2026--10--03" in readme_de or "Verifiziert-2026--09--30" in readme_de, "README_de.md missing Verifiziert badge"
     assert "Statutory%20Notice-%C2%A7%20521%20BGB" in readme_en, "README.md missing Statutory Notice badge"
     assert "Gesetzlicher%20Hinweis-%C2%A7%20521%20BGB" in readme_de, "README_de.md missing Gesetzlicher Hinweis badge"
     assert "Contributing-Guidelines" in readme_en, "README.md missing Contributing Guidelines badge"
