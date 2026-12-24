@@ -17,7 +17,7 @@ Key architectural attributes:
 - Idempotent Inbox Store: Deduplicates incoming messages by message ID and body SHA-256 digest; rejects malicious tampering.
 - Unprivileged User Mode (`RunAsInvoker`): Operates strictly within user-space permissions; requires no elevation, sudo, or administrative rights.
 - Cross-Platform Parity: Fully tested and supported across Windows, Linux, and macOS.
-- Statutory Notice & SLA: Gratuitous provision under § 521 BGB (intent and gross negligence liability limitation) with binding 48h response SLA.
+- Statutory Notice & SLA: Gratuitous provision under § 521 BGB (intent and gross negligence liability limitation) with targeted 48h response SLA.
 
 ## Core Governance & Runtime Invariants
 
@@ -30,7 +30,7 @@ Key architectural attributes:
 7. `INV-TYPED-07` Typed Claim Coordination: Structured claim and claim-ack envelopes with TTL and UTC expiration for multi-agent contention management.
 8. `INV-ISOL-08` Strict State Isolation: Local state, queue, and inbox stores reside safely in `%LOCALAPPDATA%` or user home, isolated from repositories.
 9. `INV-AUDIT-09` Complete SPDX Audit Transparency: 100% Python standard library at runtime; zero external runtime dependencies and zero copyleft risks.
-10. `INV-SLA-10` Cross-Platform Parity & SLA: Consistent behavior across Windows, Linux, and macOS with committed 48h response SLA.
+10. `INV-SLA-10` Cross-Platform Parity & SLA: Consistent behavior across Windows, Linux, and macOS with targeted 48h response SLA.
 
 ## Docs
 
