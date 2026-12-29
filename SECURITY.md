@@ -1,5 +1,9 @@
 # Sicherheitsrichtlinie / Security Policy
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 ## Deutsch
 
 ### Unterstützte Versionen
@@ -98,4 +102,4 @@ The provision of this software and its associated documentation is gratuitous (u
 | `INV-TYPED-07` | Typed Claim Coordination | Structured claim and claim-ack envelopes with TTL and UTC expiration for multi-agent contention management. |
 | `INV-ISOL-08` | Strict State Isolation | Local state, queue, and inbox stores reside safely in `%LOCALAPPDATA%` or user home, isolated from repositories. |
 | `INV-AUDIT-09` | Complete SPDX Audit Transparency | 100% Python standard library at runtime; zero external runtime dependencies and zero copyleft risks. |
-| `INV-SLA-10` | Cross-Platform Parity & SLA | Consistent behavior across Windows, Linux, and macOS with committed 48h response SLA. |
+| `INV-SLA-10` | Cross-Platform Parity & SLA | Consistent behavior across Windows, Linux, and macOS with targeted 48h response SLA. |

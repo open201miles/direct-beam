@@ -59,7 +59,7 @@ The following tools are utilized exclusively for offline automated testing, code
 | `INV-TYPED-07` | Typed Claim Coordination | Structured `direct-beam.claim/v1` & `claim-ack/v1` with UTC TTL | Safe decentralized multi-agent lock arbitration | **PASS (Typed Claims)** |
 | `INV-ISOL-08` | Strict State Isolation | Local spool and queue stores isolated in `%LOCALAPPDATA%` | Zero repository mutation or contamination | **PASS (Isolated)** |
 | `INV-AUDIT-09` | Complete SPDX Audit Transparency | 100% Python standard library at runtime; zero external packages | Zero viral copyleft risk (permissive MIT / PSF-2.0) | **PASS (Audited)** |
-| `INV-SLA-10` | 48h Security SLA & CI Parity | Binding 48h response SLA / 5d triage & 3-OS CI matrix | Public disclosure and responsible disclosure SLA | **PASS (Contractual)** |
+| `INV-SLA-10` | 48h Security SLA & CI Parity | Targeted 48h response SLA / 5d triage & 3-OS CI matrix | Public disclosure and responsible disclosure SLA | **PASS** |
 
 ---
 
@@ -78,7 +78,7 @@ The following tools are utilized exclusively for offline automated testing, code
 | `INV-TYPED-07` | Typed Claim Coordination | Structured claim and claim-ack envelopes with TTL and UTC expiration for multi-agent contention management. |
 | `INV-ISOL-08` | Strict State Isolation | Local state, queue, and inbox stores reside safely in `%LOCALAPPDATA%` or user home, isolated from repositories. |
 | `INV-AUDIT-09` | Complete SPDX Audit Transparency | 100% Python standard library at runtime; zero external runtime dependencies and zero copyleft risks. |
-| `INV-SLA-10` | Cross-Platform Parity & SLA | Consistent behavior across Windows, Linux, and macOS with committed 48h response SLA. |
+| `INV-SLA-10` | Cross-Platform Parity & SLA | Consistent behavior across Windows, Linux, and macOS with targeted 48h response SLA. |
 
 ---
 

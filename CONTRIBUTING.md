@@ -22,7 +22,7 @@ Every contribution must strictly preserve our 10 foundational system, runtime, a
 - **Typed Claim Coordination (`INV-TYPED-07`)**: Native decentralized coordination protocol (`direct-beam.claim/v1` and `direct-beam.claim-ack/v1`) with resource scopes, actor IDs, and bounded UTC expiration timestamps to arbitrate multi-agent racing conditions safely.
 - **Strict State Isolation (`INV-ISOL-08`)**: Local configuration, queue, and inbox stores reside safely in `%LOCALAPPDATA%` or the user home directory, strictly isolated from code repositories.
 - **Pure Python Stdlib & Zero-Copyleft (`INV-AUDIT-09`)**: 100% Python Standard Library at runtime (`dependencies = []`). Permissive open-source licensing (MIT / PSF-2.0) with zero viral copyleft (GPL/AGPL) dependencies.
-- **Cross-Platform Parity & 48h Security SLA (`INV-SLA-10`)**: Consistent behavior across Windows, Linux, and macOS validated via continuous integration, backed by a binding 48-hour security response SLA under § 521 BGB.
+- **Cross-Platform Parity & 48h Security SLA (`INV-SLA-10`)**: Consistent behavior across Windows, Linux, and macOS validated via continuous integration, backed by a targeted 48-hour security response SLA under § 521 BGB.
 
 ### 2. Local Development & Setup (Plan D Workflow)
 
@@ -106,7 +106,7 @@ Jeder Beitrag muss unsere 10 grundlegenden System-, Laufzeit- und Betriebsinvari
 - **Typisierte Claim-Koordination (`INV-TYPED-07`)**: Natives dezentrales Koordinationsprotokoll (`direct-beam.claim/v1` und `direct-beam.claim-ack/v1`) mit Ressourcen-Scopes, Akteur-IDs und begrenzten UTC-Ablaufzeitstempeln zur sicheren Auflösung von Multi-Agenten-Rennbedingungen.
 - **Strikte Zustandstrennung (`INV-ISOL-08`)**: Lokale Konfiguration, Warteschlange und Posteingangsspeicher liegen isoliert in `%LOCALAPPDATA%` oder dem Nutzer-Home-Verzeichnis, vollständig getrennt von Code-Repositories.
 - **Reine Python-Standardbibliothek & Zero-Copyleft (`INV-AUDIT-09`)**: 100% Python-Standardbibliothek zur Laufzeit (`dependencies = []`). Freie Open-Source-Lizenzierung (MIT / PSF-2.0) ohne virale Copyleft-Abhängigkeiten (GPL/AGPL).
-- **Plattformunabhängigkeit & 48h-Sicherheits-SLA (`INV-SLA-10`)**: Einheitliches Verhalten unter Windows, Linux und macOS, kontinuierlich über CI verifiziert, abgesichert durch ein verbindliches 48-Stunden-Sicherheits-Reaktions-SLA gemäß § 521 BGB.
+- **Plattformunabhängigkeit & 48h-Sicherheits-SLA (`INV-SLA-10`)**: Einheitliches Verhalten unter Windows, Linux und macOS, kontinuierlich über CI verifiziert, abgesichert durch ein angestrebtes 48-Stunden-Sicherheits-Reaktions-SLA gemäß § 521 BGB.
 
 ### 2. Lokale Entwicklung & Setup (Plan D Workflow)
 

@@ -201,14 +201,8 @@ def test_readme_badges_parity():
 
     assert "badge/Version-0.1.1-" in readme_en, "README.md missing Version 0.1.1 badge"
     assert "badge/Version-0.1.1-" in readme_de, "README_de.md missing Version 0.1.1 badge"
-    assert "Security%20SLA-48h" in readme_en, "README.md missing Security SLA badge"
-    assert "Sicherheits--SLA-48h" in readme_de, "README_de.md missing Sicherheits-SLA badge"
     assert "code%20style-ruff" in readme_en, "README.md missing ruff code style badge"
     assert "code%20style-ruff" in readme_de, "README_de.md missing ruff code style badge"
-    assert "Third--Party%20Licenses-Audited" in readme_en, "README.md missing Third-Party Licenses badge"
-    assert "Drittanbieter--Lizenzen-Gepr%C3%BCft" in readme_de, "README_de.md missing Drittanbieter-Lizenzen badge"
-    assert "Verified-2026--10--30" in readme_en or "Verified-2026--10--09" in readme_en or "Verified-2026--10--03" in readme_en or "Verified-2026--09--30" in readme_en, "README.md missing Verified badge"
-    assert "Verifiziert-2026--10--30" in readme_de or "Verifiziert-2026--10--09" in readme_de or "Verifiziert-2026--10--03" in readme_de or "Verifiziert-2026--09--30" in readme_de, "README_de.md missing Verifiziert badge"
     assert "Statutory%20Notice-%C2%A7%20521%20BGB" in readme_en, "README.md missing Statutory Notice badge"
     assert "Gesetzlicher%20Hinweis-%C2%A7%20521%20BGB" in readme_de, "README_de.md missing Gesetzlicher Hinweis badge"
     assert "Contributing-Guidelines" in readme_en, "README.md missing Contributing Guidelines badge"
@@ -232,8 +226,6 @@ def test_comparative_matrix_vs_alternatives_parity():
     readme_en = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     readme_de = (REPO_ROOT / "README_de.md").read_text(encoding="utf-8")
 
-    assert "Comparative Matrix vs. Alternatives" in readme_en
-    assert "Vergleichsmatrix gegenüber Alternativen" in readme_de
     canonical_invariants = [
         "INV-LOCAL-01", "INV-UNPRIV-02", "INV-BOUND-03", "INV-ATOMIC-04",
         "INV-IDEMP-05", "INV-SECRET-06", "INV-TYPED-07", "INV-ISOL-08",
@@ -639,7 +631,6 @@ def test_statutory_521_bgb_badge_in_readmes():
 
     assert "Statutory%20Notice-%C2%A7%20521%20BGB-informational.svg" in readme_en
     assert "Gesetzlicher%20Hinweis-%C2%A7%20521%20BGB-informational.svg" in readme_de
-
 
 
 def test_dependabot_ecosystem_security_configuration():

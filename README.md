@@ -8,18 +8,13 @@
 > Bounded, atomic peer message envelopes and typed claim coordination over an existing SFTP/SSH path
 
 [![Version 0.1.1](https://img.shields.io/badge/Version-0.1.1-orange.svg)](https://github.com/open201miles/direct-beam/releases)
-[![CI](https://img.shields.io/badge/CI-passing-brightgreen.svg)](https://github.com/open201miles/direct-beam/actions)
-[![Pytest](https://img.shields.io/badge/Pytest-61%20passed%20%7C%20100%25-brightgreen.svg)](https://github.com/open201miles/direct-beam)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Platforms](https://img.shields.io/badge/Platforms-Linux%20%7C%20Windows%20%7C%20macOS-blue.svg)](https://github.com/open201miles/direct-beam)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Transport: SFTP / Spool](https://img.shields.io/badge/Transport-SFTP%20%7C%20Fallback%20Spool-blueviolet.svg)](https://github.com/open201miles/direct-beam)
-[![Third-Party Licenses: Audited](https://img.shields.io/badge/Third--Party%20Licenses-Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
 [![Level 1 SBOM: Plain Text](https://img.shields.io/badge/Level%201%20SBOM-Plain%20Text-blue.svg)](THIRD_PARTY_LICENSES.txt)
-[![Security SLA: 48h](https://img.shields.io/badge/Security%20SLA-48h%20Response%20%7C%205d%20Triage-blue.svg)](SECURITY.md)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Security: Local-First](https://img.shields.io/badge/Security-Local--First-green.svg)](SECURITY.md)
-[![Privacy: Zero-Egress](https://img.shields.io/badge/Privacy-Zero--Egress-success.svg)](SECURITY.md)
 [![Non-Elevation](https://img.shields.io/badge/Elevation-User--Mode%20(RunAsInvoker)-informational.svg)](SECURITY.md)
 [![Ecosystem: open201miles](https://img.shields.io/badge/Ecosystem-open201miles-blue.svg)](https://github.com/open201miles)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-purple.svg)](https://github.com/open-bricks)
@@ -27,7 +22,6 @@
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Contributing: Guidelines](https://img.shields.io/badge/Contributing-Guidelines-blue.svg)](CONTRIBUTING.md)
 [![Statutory Notice: § 521 BGB](https://img.shields.io/badge/Statutory%20Notice-%C2%A7%20521%20BGB-informational.svg)](SECURITY.md)
-[![Verified: 2026-10-30](https://img.shields.io/badge/Verified-2026--10--30-brightgreen.svg)](https://github.com/open201miles/direct-beam)
 
 **direct-beam** (user-facing product name: **MessageBeam**) is a lightweight, local-first, zero-egress message transport and distributed claim coordination tool. It enables autonomous AI agents, automated multi-host systems, and developer machines to exchange bounded, atomic message envelopes over an existing SFTP, SSH, or Tailscale path without hosted servers, cloud message queues, remote shell commands, or credential persistence.
 
@@ -41,7 +35,7 @@
 1. [Features & Highlights](#1-features)
 2. [Architecture & Core Concepts](#2-architecture)
 3. [Target Personas & Discoverability](#3-target-personas--discoverability)
-4. [Comparative Matrix vs. Alternatives](#4-comparative-matrix-vs-alternatives)
+4. [At a glance](#4-comparative-matrix-vs-alternatives)
 5. [Dual Mermaid Diagrams](#5-dual-mermaid-diagrams)
 6. [Governance & Runtime Invariants](#6-governance--runtime-invariants)
 7. [Envelope Protocol & Claim Coordination](#7-envelope-protocol--claim-coordination)
@@ -193,34 +187,24 @@
   * **Pain Point:** Hidden telemetry, cloud relays, and scripts requesting root/admin privileges violate security policies.
   * **How direct-beam Solves It:** Guarantees 100% local-first and zero-egress execution, unprivileged `RunAsInvoker` user mode, zero credential storage, and a complete SPDX license audit.
 
-### High-Intent Search Queries
-
-- *"python sftp message transport local-first"*
-- *"atomic peer message envelope ssh sftp python"*
-- *"distributed agent claim coordination ttl python"*
-- *"zero egress peer to peer messaging sftp"*
-- *"lightweight message queue over existing ssh route"*
-- *"python atomic file exchange without cloud broker"*
-- *"open201miles direct-beam message-beam"*
-
 ---
 
 <a id="sec-04"></a><a id="4-comparative-matrix-vs-alternatives"></a>
 <a id="comparative-matrix-vs-alternatives"></a>
-## 4. Comparative Matrix vs. Alternatives
+## 4. At a glance
 
-| Technical Dimension / Invariant | direct-beam (`MessageBeam`) | Cloud SaaS Queues (AWS SQS / PubSub) | Heavy Message Brokers (Kafka / RabbitMQ) | Ad-Hoc SSH Shell Scripts (`ssh "echo ..."`) | Shared Cloud Folders (Cloud Sync / Dropbox) |
-|---|---|---|---|---|---|
-| **INV-LOCAL-01 Local-First & Zero Egress** | **100% Local / Direct Peer** | Cloud Only (Mandatory Egress) | Host-dependent / Heavyweight | Local / Direct Peer | Cloud Sync Relay Required |
-| **INV-UNPRIV-02 RunAsInvoker User Mode** | **Strictly Unprivileged** | IAM / Cloud Tokens | Often requires Daemons/Root | Risk of elevated shell commands | Unprivileged Client Daemon |
-| **INV-BOUND-03 Bounded Envelopes & Timeouts** | **Strict Bounds (64 KB / Timeouts)** | Configurable / SaaS Caps | High Memory / Buffer limits | Unbounded / Process hangs | File-size bounded |
-| **INV-ATOMIC-04 Atomic Delivery Semantics** | **Verified (`.partial` + rename)** | At-least-once / Deduplication | Partition Offset Semantics | Non-atomic (Partial writes) | Eventual Consistency / Conflicts |
-| **INV-IDEMP-05 Idempotent Intake Ledger** | **Built-in SHA-256 Digest Ledger** | Message Deduplication ID | Consumer-managed Offsets | None (Duplicate appends) | Conflict Copies Created |
-| **INV-SECRET-06 Zero Credential Storage** | **Zero (Reuses SSH Agent/Keys)** | Cloud Secret Storage | SASL / TLS / Passwords | Hardcoded keys in scripts | OAuth Token Storage |
-| **INV-TYPED-07 Typed Claim Coordination** | **Native (`claim` + `claim-ack` + TTL)** | Custom Application Logic | Zookeeper / Raft required | None (Fragile lockfiles) | None (Generates file conflicts) |
-| **INV-ISOL-08 Strict State Isolation** | **`%LOCALAPPDATA%` / Home Directory** | Cloud Infrastructure | Broker Disk Spool | Working directory pollution | Synced Working Tree |
-| **INV-AUDIT-09 Pure Stdlib & Zero Copyleft** | **100% Python Stdlib (0 Deps)** | Multi-MB Vendor SDKs | Heavy Runtimes / JVM / Erlang | Shell utilities (bash/ssh) | Proprietary Client Daemons |
-| **INV-SLA-10 Cross-Platform Multi-OS Parity** | **Windows, Linux, macOS (48h SLA)** | Cloud API Agnostic | Platform specific setup | Bash / Linux specific | Windows / macOS focused |
+| Technical Dimension / Invariant | direct-beam (`MessageBeam`) |
+|---|---|
+| **INV-LOCAL-01 Local-First & Zero Egress** | **100% Local / Direct Peer** |
+| **INV-UNPRIV-02 RunAsInvoker User Mode** | **Strictly Unprivileged** |
+| **INV-BOUND-03 Bounded Envelopes & Timeouts** | **Strict Bounds (64 KB / Timeouts)** |
+| **INV-ATOMIC-04 Atomic Delivery Semantics** | **Verified (`.partial` + rename)** |
+| **INV-IDEMP-05 Idempotent Intake Ledger** | **Built-in SHA-256 Digest Ledger** |
+| **INV-SECRET-06 Zero Credential Storage** | **Zero (Reuses SSH Agent/Keys)** |
+| **INV-TYPED-07 Typed Claim Coordination** | **Native (`claim` + `claim-ack` + TTL)** |
+| **INV-ISOL-08 Strict State Isolation** | **`%LOCALAPPDATA%` / Home Directory** |
+| **INV-AUDIT-09 Pure Stdlib & Zero Copyleft** | **100% Python Stdlib (0 Deps)** |
+| **INV-SLA-10 Cross-Platform Multi-OS Parity** | **Windows, Linux, macOS (48h SLA)** |
 
 ---
 
@@ -326,7 +310,7 @@ sequenceDiagram
 | `INV-TYPED-07` | Typed Claim Coordination | Structured claim and claim-ack envelopes with TTL and UTC expiration for multi-agent contention management. | Tested in `test_typed_claim_*` test cases. |
 | `INV-ISOL-08` | Strict State Isolation | Local state, queue, and inbox stores reside safely in `%LOCALAPPDATA%` or user home, isolated from repositories. | Isolated under `config_path().parent / "state"`. |
 | `INV-AUDIT-09` | Complete SPDX Audit Transparency | 100% Python standard library at runtime; zero external runtime dependencies and zero copyleft risks. | Audited in `THIRD_PARTY_LICENSES.md` (`dependencies = []`). |
-| `INV-SLA-10` | Cross-Platform Parity & SLA | Consistent behavior across Windows, Linux, and macOS with committed 48h response SLA. | Multi-OS CI matrix and bilingual `SECURITY.md`. |
+| `INV-SLA-10` | Cross-Platform Parity & SLA | Consistent behavior across Windows, Linux, and macOS with targeted 48h response SLA. | Multi-OS CI matrix and bilingual `SECURITY.md`. |
 
 ---
 
@@ -607,8 +591,8 @@ When direct SFTP connectivity is unavailable, the `fallback_spool` option allows
 <a id="security-policy--liability"></a>
 ## 17. Security Policy & Liability
 
-- **Vulnerability Reporting:** Use [GitHub Security Advisories](https://github.com/open201miles/direct-beam/security/advisories/new) or contact `security@open-bricks.org` / `lukas@open-bricks.org`.
-- **Response Commitment & SLA:** 48 hours (48h) initial response SLA / 5 business days triage SLA.
+- **Vulnerability Reporting:** Use [GitHub Security Advisories](https://github.com/open201miles/direct-beam/security/advisories/new) or contact `kontakt@lukas-geiger-ai.de`.
+- **Response Goal & SLA:** 48 hours (48h) initial response SLA / 5 business days triage SLA.
 - **German Statutory Notice & Liability Limitation (§ 521 BGB Gefälligkeitsrecht):** The provision of this software and its associated documentation is gratuitous (unentgeltliche Bereitstellung). In accordance with the statutory liability regime under German Civil Law governing gratuitous services (**§ 521 BGB** — *Haftung des Schenkers*), liability for any defects of quality or title (Sach- und Rechtsmängel) is strictly limited to cases of intentional misconduct (**Vorsatz**) and gross negligence (**grobe Fahrlässigkeit**). Any broader statutory warranty or tortious liability for slight negligence is expressly excluded to the fullest extent permitted by applicable law.
 - **Security Policy:** Full guidelines in [SECURITY.md](SECURITY.md).
 
