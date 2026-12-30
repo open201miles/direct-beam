@@ -20,6 +20,9 @@
     "library",
     "cli"
   ],
+  "entrypoints": {
+    "cli": "direct-beam"
+  },
   "state": {
     "ownership": "module",
     "location": "user-home"
